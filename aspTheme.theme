@@ -357,13 +357,6 @@ function aspTheme_preprocess_node__access_active_resources_from_cid(&$variables)
 }
 
 /**
- * Implements hook_preprocess_breadcrumb().
- */
-function aspTheme_preprocess_breadcrumb(&$variables) {
-  $variables['is_front'] = \Drupal::service('path.matcher')->isFrontPage();
-}
-
-/**
  * Add classes to tag field for CI Links.
  */
 function aspTheme_preprocess_views_view_field__webform_submission_value_8(&$variables) {
