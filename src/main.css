@@ -301,12 +301,13 @@ form[data-drupal-selector="views-exposed-form-recurring-events-registrations-use
   }
 }
 
-.select2-selection {
+.choices__inner {
   min-width: 240px;
 }
 
-.select2-container .select2-selection--multiple .select2-selection__rendered {
-  display: flex;
+.choices__list--multiple {
+  display: inline-flex;
+  flex-wrap: wrap;
 }
 
 form.node-match-engagement-form {
