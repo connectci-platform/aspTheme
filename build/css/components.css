@@ -1297,7 +1297,7 @@ form:has(.layout-node-form) {
   max-width: none;
 }
 
-/* Reset stable9 float-based layout */
+/* Reset core node.module.css float-based layout */
 .layout-region-node-main,
 .layout-region-node-footer,
 .layout-region-node-secondary {
