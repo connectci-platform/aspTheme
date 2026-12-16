@@ -1,6 +1,6 @@
 name: ACCESS Support Theme
 type: theme
-'base theme': stable9
+base theme: false
 starterkit: true
 version: 1.0
 # ckeditor5-stylesheets:
@@ -9,7 +9,7 @@ libraries-override:
   layout_builder/twocol_section:
     css:
       theme:
-        /core/themes/stable9/layouts/layout_builder/twocol_section/twocol_section.css: css/components/twocol_section.css
+        layouts/twocol_section/twocol_section.css: css/components/twocol_section.css
 libraries:
   - aspTheme/base
   - aspTheme/messages
