@@ -3,14 +3,16 @@
  * @file
  * Theme override for the Access Documentation sidebar menu.
  *
- * Same recursive structure as menu.html.twig, with one addition: a level-2
- * item that has level-3 children gets a chevron toggle that collapses the
- * third level. We deliberately avoid <details> here because the theme's global
- * details.js accordion (and prose/details CSS) hijacks every <details> and
- * expects a <div> content child, which conflicts with a menu <ul>. Instead the
- * level-2 children sit in a normal <ul> that a small scoped behaviour
- * (asptheme/doc-menu) shows/hides via the .doc-menu-open class on the <li>.
- * The level-2 link still navigates; only the chevron toggles.
+ * Same recursive structure as menu.html.twig, with one addition: every item
+ * at level 2 or deeper that has children gets a chevron toggle that collapses
+ * its own children. Level 1 stays always expanded. Each toggle is independent
+ * of its ancestors and descendants. We deliberately avoid <details> here
+ * because the theme's global details.js accordion (and prose/details CSS)
+ * hijacks every <details> and expects a <div> content child, which conflicts
+ * with a menu <ul>. Instead the children sit in a normal <ul> that a small
+ * scoped behavior (asptheme/doc-menu) shows/hides via the .doc-menu-open class
+ * on the <li>.
+ * The item link still navigates; only the chevron toggles.
  *
  * Available variables:
  * - menu_name, items (nested), attributes, and per-item: title, url, below,
@@ -40,10 +42,10 @@
           item.in_active_trail ? 'menu-item--active-trail',
         ]
       %}
-      {# A level-2 item (menu_level 1) with children gets a collapsible third
-         level. Open it by default when it is in the active trail so the
-         current page's siblings stay visible. #}
-      {% if menu_level == 1 and item.below %}
+      {# Any item at level 2 or deeper (menu_level >= 1) with children gets
+         collapsible children. Open it by default when it is in the active
+         trail so the current page's siblings stay visible. #}
+      {% if menu_level >= 1 and item.below %}
         <li{{ item.attributes.addClass(classes, 'menu-item--collapsible', item.in_active_trail ? 'doc-menu-open') }}>
           <div class="doc-menu-row">
             {{ link(item.title, item.url) }}

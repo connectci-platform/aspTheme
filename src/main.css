@@ -963,8 +963,9 @@ article.node--type-tools-case-study {
 #block-asptheme-accessdocumentation ul ul {
   @apply ps-3;
 }
-/* Collapsible third level: the level-2 link sits inline with a chevron toggle
-   button. Toggling adds .doc-menu-open to the <li> (see asptheme/doc-menu). */
+/* Collapsible levels (2 and deeper): the item link sits inline with a chevron
+   toggle button. Toggling adds .doc-menu-open to that <li> only (see
+   asptheme/doc-menu). */
 #block-asptheme-accessdocumentation .doc-menu-row {
   @apply flex items-center justify-between gap-2;
 }
@@ -991,7 +992,8 @@ article.node--type-tools-case-study {
 #block-asptheme-accessdocumentation .menu-item--collapsible.doc-menu-open > .doc-menu-row .doc-menu-chevron > i.bi-chevron-right::before {
   content: "\F282";
 }
-/* Third level is hidden until its level-2 item is open. */
+/* An item's children are hidden until that item is open. Child combinator
+   keeps nested levels independent. */
 #block-asptheme-accessdocumentation .doc-menu-sub {
   @apply hidden;
 }
@@ -1005,6 +1007,11 @@ article.node--type-tools-case-study {
 .access-documentation {
   main {
     @apply pb-16;
+  }
+  /* A long code sample in a table cell wraps instead of stretching the
+     table. */
+  .prose td pre {
+    @apply my-0 whitespace-pre-wrap break-words;
   }
   ul.menu a {
     @apply text-base;
