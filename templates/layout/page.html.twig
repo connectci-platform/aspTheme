@@ -87,7 +87,9 @@
     {% set main_wrapper_classes = "layout-content" %}
 	{% endif %}
 	{% if documentation_page %}
-    {% set main_wrapper_classes = "layout-content container prose" %}
+    {# min-w-0 keeps wide code and tables scrolling inside the grid track
+       instead of stretching the page. #}
+    {% set main_wrapper_classes = "layout-content container prose min-w-0" %}
     {# The default sidebar uses md--mx-auto (margin-inline:auto), which makes the
        aside shrink-to-fit its content and re-centre — so expanding a menu level
        widens it and the page reflows. On documentation pages fill the grid

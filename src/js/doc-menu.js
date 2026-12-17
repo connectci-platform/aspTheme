@@ -1,9 +1,11 @@
 /**
- * Collapse/expand the third level of the Access Documentation sidebar menu.
+ * Collapse/expand nested levels (level 2 and deeper) of the Access
+ * Documentation sidebar menu.
  *
- * The level-2 link still navigates; only the chevron button toggles the
- * .doc-menu-open class on its <li>, which the CSS uses to show/hide the
- * third-level <ul> and rotate the chevron. Kept deliberately separate from the
+ * The item link still navigates; only the chevron button toggles the
+ * .doc-menu-open class on its nearest collapsible <li> (closest() keeps nested
+ * toggles independent), which the CSS uses to show/hide that item's child <ul>
+ * and swap the chevron glyph. Kept deliberately separate from the
  * theme's global details.js accordion (which expects <details>/<div>).
  */
 (function (Drupal) {
